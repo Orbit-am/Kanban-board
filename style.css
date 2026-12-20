@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+/* CUSTOM VARS */
+:root {
+
+    /* color vars */
+    --bg-primary-color: rgb(8, 8, 8);
+    --text-primary-color: rgb(238, 238, 238);
+    --task-btn-color:rgb(105, 95, 95);
+    --confirm-btn-color:rgb(15, 138, 15);
+    --task-color:rgb(95, 77, 77);
+    --bg-taskBoard-color:rgb(39, 26, 26);
+    --bg-modal-color:rgba(92, 82, 82, 0.534);
+    --dlt-btn-color:rgba(248, 1, 1, 0.986);
+
+    /* padding vars */
+    --padding-space-xs: 4px;
+    --padding-space-sm: 8px;
+    --padding-space-md: 16px;
+    --padding-space-lg: 24px;
+    --padding-space-xl: 32px --padding-space-2xl:40px;
+    --padding-space-2xl: 40px;
+    --padding-space-3xl: 48px;
+
+    /* Border Radius */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-3xl: 24px;
+}
+
+html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* NAV SECTION */
+
+main nav {
+    display: flex;
+    justify-content: space-between;
+    padding:var(--padding-space-lg) var(--padding-space-md) ;
+}
+
+main nav #newtask-btn{
+    border: none;
+    outline: none;
+    padding: var(--padding-space-sm) var(--padding-space-md);
+    border-radius: var(--radius-md);
+    background-color: var(--task-btn-color);
+    color: var(--text-primary-color);
+    cursor: pointer;
+}
+
+/* BOARD SECTION */
+
+section{
+    display: flex;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: var(--padding-space-md);
+    padding: var(--padding-space-sm) var(--radius-lg);
+}
+section .task-column{
+    flex-grow: 1;
+    background-color: var(--task-btn-color);
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    padding: var(--radius-sm) var(--radius-md);
+    gap: var(--padding-space-sm);
+}
+
+section .task-column.hover-effect{
+    border: 2px dashed var(--text-primary-color);
+    scale: 1.02;
+}
+
+section .task-column .column-heading{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--radius-md) var(--padding-space-sm);
+    align-items: center;
+}
+
+section .task-column .task {
+    background-color: var(--task-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-space-sm);
+    padding: var(--radius-sm) var(--radius-md);
+    border-radius: var(--radius-lg);
+}
+
+section .task-column .task .task-dlt-btn{
+    align-self: flex-end;
+    border: none;
+    outline: none;
+    padding: var(--padding-space-xs) var(--padding-space-sm);
+    border-radius: var(--radius-md);
+    background-color: var(--dlt-btn-color);
+    color: var(--text-primary-color);
+    cursor: pointer;
+}
+
+/* MODAL */
+
+.modal{
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal .blur-filter{
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background-color: var(--bg-modal-color);
+    backdrop-filter: blur(4px);
+}
+
+.modal .create-task-board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color:var(--bg-taskBoard-color) ;
+    padding: var(--padding-space-2xl);
+    gap: var(--padding-space-lg);
+    border-radius: var(--radius-2xl);
+    z-index: 2;
+}
+
+.modal .create-task-board input,
+.modal .create-task-board textarea {
+    border: none;
+    outline: none;
+    padding: var(--padding-space-sm) var(--padding-space-md);
+    border-radius: var(--radius-lg);
+}
+
+.modal .create-task-board textarea{
+    resize: none;
+}
+
+.modal .create-task-board button{
+     border: none;
+    outline: none;
+    padding: var(--padding-space-sm) var(--padding-space-md);
+    border-radius: var(--radius-md);
+    background-color: var(--confirm-btn-color);
+    color: var(--text-primary-color);
+    cursor: pointer;
+}
+
+.modal.showModal{
+    display: flex;
+}

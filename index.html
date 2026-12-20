@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board #2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <nav>
+            <div class="nav-left">
+                <h3>kanban Board</h3>
+            </div>
+            <div class="nav-right">
+                <button id="newtask-btn">Add new task</button>
+            </div>
+        </nav>
+        <section>
+            <div id="todo" class="task-column ">
+                <div class="column-heading">
+                    <div class="heading-left">To-DO</div>
+                    <div class="heading-right">0</div>
+                </div>
+            </div>
+            <div id="progress" class="task-column">
+                <div class="column-heading">
+                    <div class="heading-left">progress</div>
+                    <div class="heading-right">0</div>
+                </div>
+            </div>
+            <div id="done" class="task-column">
+                <div class="column-heading">
+                    <div class="heading-left">Done</div>
+                    <div class="heading-right">0</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal">
+        <div class="blur-filter"></div>
+        <div class="create-task-board">
+            <input placeholder="Title" class="task-name"  type="text">
+            <textarea  placeholder="Description" class="desc"></textarea>
+            <button id="confirm-btn">Add Task</button>
+        </div>
+    </div>
+
+    <script src="sript.js"></script>
+</body>
+
+</html>
